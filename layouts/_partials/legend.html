@@ -1,0 +1,12 @@
+{{- /* Lists only the types that occur in the publications passed in. */ -}}
+{{- $used := slice -}}
+{{- range . -}}{{- $used = $used | append .type -}}{{- end -}}
+{{- $types := slice -}}
+{{- range $id, $t := hugo.Data.pubtypes -}}
+  {{- if in $used $id -}}{{- $types = $types | append (dict "id" $id "label" $t.label "order" $t.order) -}}{{- end -}}
+{{- end -}}
+<ul class="legend" aria-label="Publication types">
+  {{- range sort $types "order" }}
+  <li><span class="mark {{ .id }}" aria-hidden="true"></span>{{ .label }}</li>
+  {{- end }}
+</ul>

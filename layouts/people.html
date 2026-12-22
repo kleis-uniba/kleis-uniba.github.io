@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<div class="wrap">
+  {{ range hugo.Data.people }}
+  <section class="group">
+    <h2>{{ .group }}</h2>
+    <ul class="people">
+      {{ range .members }}
+      {{ $name := .name }}
+      <li>
+        {{ $img := false }}
+        {{ with .photo }}
+          {{ $img = resources.Get (printf "people/%s" .) }}
+          {{ if not $img }}{{ warnf "people.yaml: photo %q for %s was not found in assets/people/" . $name }}{{ end }}
+        {{ end }}
+        {{ if $img }}{{ with ($img.Filter images.AutoOrient).Fill "360x440" }}<img src="{{ .RelPermalink }}" width="90" height="110" alt="{{ $name }}" loading="lazy">{{ end }}
+        {{ else }}<span class="initials" aria-hidden="true">{{ range first 2 (findRE `\b\pL` $name) }}{{ . }}{{ end }}</span>{{ end }}
+        <div>
+          <h3>{{ .name }}</h3>
+          {{ with .role }}<p>{{ . }}</p>{{ end }}
+          {{ with .email }}<p><a href="mailto:{{ . }}">{{ . }}</a></p>{{ end }}
+          {{ with .website }}<p><a href="{{ . }}">Website</a></p>{{ end }}
+        </div>
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<div class="wrap contact">
+  <address>
+    <strong>{{ site.Params.fullName }}</strong><br>
+    {{ site.Params.department }}<br>{{ site.Params.university }}<br>{{ site.Params.address }}<br>
+    {{ with site.Params.email }}{{ if in . "@" }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}{{ end }}
+  </address>
+  <div class="prose">{{ .Content }}</div>
+</div>
+{{ end }}

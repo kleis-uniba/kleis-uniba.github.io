@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale | default "en" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ if not (hasPrefix site.Params.fullName site.Title) }}{{ site.Title }} · {{ end }}{{ site.Params.fullName }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ .RawSummary | default site.Params.intro }}">
+  <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32">
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:title" content="{{ if .IsHome }}{{ site.Params.fullName }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ "share.png" | absURL }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  {{ with resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="logo" href="{{ site.Home.RelPermalink }}">{{ partial "logo.html" . }}</a>
+    <nav aria-label="Main">
+      {{- range site.Menus.main }}
+      <a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) (and .Page (.Page.IsAncestor $)) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+    </nav>
+  </header>
+  <main id="main">{{ block "main" . }}{{ end }}</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <p class="logo small">{{ partial "logo.html" . }}</p>
+      <p>{{ site.Params.fullName }}<br>{{ site.Params.department }}, {{ site.Params.university }}</p>
+      <p>{{ site.Params.address }}<br>{{ with site.Params.email }}{{ if in . "@" }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}{{ end }}</p>
+    </div>
+  </footer>
+</body>
+</html>

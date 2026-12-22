@@ -1,0 +1,36 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<div class="wrap">
+  {{ $groups := slice (dict "heading" "Current projects" "projects" (where hugo.Data.projects "status" "active")) (dict "heading" "Research projects" "projects" (where hugo.Data.projects "status" nil)) (dict "heading" "Completed projects" "projects" (where hugo.Data.projects "status" "completed")) }}
+  {{ range $groups }}{{ $heading := .heading }}
+  {{ with .projects }}
+  <section class="group">
+    <h2>{{ $heading }}</h2>
+    {{ range . }}{{ $p := . }}
+    <article class="project">
+      <div>
+        <h3>{{ .name }}</h3>
+        {{ with .period }}<p class="quiet">{{ . }}</p>{{ end }}
+        {{ with .logo }}
+          {{ with resources.Get (printf "projects/%s" .) }}<img src="{{ .RelPermalink }}" alt="{{ $p.name }} logo" loading="lazy">
+          {{ else }}{{ warnf "projects.yaml: logo %q for %s was not found in assets/projects/" . $p.name }}{{ end }}
+        {{ end }}
+      </div>
+      <div>
+        {{ with .title }}<p class="project-title">{{ . }}</p>{{ end }}
+        {{ with .description }}<p>{{ . }}</p>{{ end }}
+        <dl>
+          {{ with .funding }}<div><dt>Funding</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{ with .grant }}<div><dt>Grant</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{ with .role }}<div><dt>Our role</dt><dd>{{ . }}</dd></div>{{ end }}
+        </dl>
+        {{ with .website }}<p><a href="{{ . }}">Project website</a></p>{{ end }}
+      </div>
+    </article>
+    {{ end }}
+  </section>
+  {{ end }}
+  {{ end }}
+  {{ range hugo.Data.projects }}{{ if and .status (not (in (slice "active" "completed") .status)) }}{{ warnf "projects.yaml: %s is not shown, its status must be \"active\" or \"completed\"" .name }}{{ end }}{{ end }}
+</div>
+{{ end }}

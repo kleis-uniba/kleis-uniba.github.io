@@ -1,0 +1,7 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+{{ with .Content }}<div class="wrap prose">{{ . }}</div>{{ end }}
+<div class="wrap list">
+  {{ range .Pages.ByDate.Reverse }}{{ partial "news-item.html" . }}{{ end }}
+</div>
+{{ end }}

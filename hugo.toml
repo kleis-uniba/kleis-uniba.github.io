@@ -1,0 +1,41 @@
+# ---------------------------------------------------------------
+#  Site settings. Everything in [square brackets] is a placeholder.
+# ---------------------------------------------------------------
+baseURL = 'https://example.org/'          # the final web address of the site
+locale = 'en'
+title = 'KLEIS'                           # the short name, used in browser tabs
+disableKinds = ['taxonomy', 'term', 'RSS']
+
+[params]
+  fullName    = 'KLEIS: Knowledge, Learning, Explainability, Inference and Semantics'
+  intro       = "The laboratory studies machine learning and automated reasoning methods for knowledge graphs, ontologies and the Semantic Web."
+  university  = 'University of Bari Aldo Moro'
+  department  = 'Computer Science Department'
+  address     = 'Via Edoardo Orabona, 4, 70125 Bari BA'
+  email       = 'TBD'
+
+# The top menu. Lower weight = further left.
+[[menu.main]]
+  name = 'Projects'
+  pageRef = '/projects'
+  weight = 10
+[[menu.main]]
+  name = 'Publications'
+  pageRef = '/publications'
+  weight = 20
+[[menu.main]]
+  name = 'Software'
+  pageRef = '/software'
+  weight = 30
+[[menu.main]]
+  name = 'People'
+  pageRef = '/people'
+  weight = 40
+[[menu.main]]
+  name = 'News'
+  pageRef = '/news'
+  weight = 50
+[[menu.main]]
+  name = 'Contact'
+  pageRef = '/contact'
+  weight = 60

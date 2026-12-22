@@ -1,0 +1,21 @@
+{{- /* Turns the LaTeX found in BibTeX fields into plain text: {\"u} -> ü, -- -> –, {G}raph -> Graph */ -}}
+{{- $t := . -}}
+{{- range $cmd, $mark := dict "'" "\u0301" "`" "\u0300" "\\^" "\u0302" "\"" "\u0308" "~" "\u0303" "=" "\u0304" "\\." "\u0307" -}}
+  {{- $t = replaceRE (printf `\\%s\s*\{?\s*\\?([A-Za-z])\s*\}?` $cmd) (printf "${1}%s" $mark) $t -}}
+{{- end -}}
+{{- range $cmd, $mark := dict "c" "\u0327" "v" "\u030c" "u" "\u0306" "H" "\u030b" "k" "\u0328" "r" "\u030a" -}}
+  {{- $t = replaceRE (printf `\\%s(?:\s*\{\s*\\?([A-Za-z])\s*\}|\s+([A-Za-z]))` $cmd) (printf "${1}${2}%s" $mark) $t -}}
+{{- end -}}
+{{- range $cmd, $char := dict "ss" "ß" "ae" "æ" "AE" "Æ" "oe" "œ" "OE" "Œ" "aa" "å" "AA" "Å" "o" "ø" "O" "Ø" "l" "ł" "L" "Ł" "i" "ı" -}}
+  {{- $t = replaceRE (printf `\\%s(?:\{\}|\b\s*)` $cmd) $char $t -}}
+{{- end -}}
+{{- $t = replaceRE `\\(?:text\w+|emph|math\w+|url|it|bf|em|sc)\b\s*` "" $t -}}
+{{- $t = replaceRE `\\\$` "\x1d" $t -}}
+{{- $t = replaceRE `[{}$]` "" $t -}}
+{{- $t = replace $t "\x1d" "$" -}}
+{{- $t = replaceRE `\\([&%_#])` "$1" $t -}}
+{{- $t = replaceRE `~` " " $t -}}
+{{- $t = replaceRE `---` "—" $t -}}
+{{- $t = replaceRE `--` "–" $t -}}
+{{- $t = replaceRE "``|''" "\"" $t -}}
+{{- return (trim (replaceRE `\s+` " " $t) " ") -}}

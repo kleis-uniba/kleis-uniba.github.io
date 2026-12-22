@@ -1,0 +1,23 @@
+# The research areas on the home page. Copy a block to add one.
+# "topics" is optional.
+
+- name: "Knowledge Graphs"
+  description: "Machine learning methods that predict missing facts in knowledge graphs and explain the predictions they make."
+  topics:
+    - "Knowledge graph embedding models"
+    - "Explanation of predictions"
+    - "Integration of large language models: retrieval-augmented generation and prompt engineering"
+
+- name: "Web Ontologies"
+  description: "Learning ontologies from data, and reasoning with them when knowledge is incomplete or uncertain."
+  topics:
+    - "Ontology learning"
+    - "Evidence-based classification of instances"
+    - "Probabilistic ontologies and interpretable models"
+    - "Linked Data"
+
+- name: "Description Logics"
+  description: "Representation and reasoning in the logics on which Web ontology languages are based, and induction of concept descriptions from examples."
+  topics:
+    - "Knowledge representation and reasoning"
+    - "Concept learning"

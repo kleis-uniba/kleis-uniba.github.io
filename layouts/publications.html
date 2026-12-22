@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<div class="wrap">
+  {{ $pubs := partialCached "bibtex.html" "all" }}
+  {{ partial "legend.html" $pubs }}
+  {{ $years := slice }}
+  {{ range $pubs }}{{ $years = $years | append .year }}{{ end }}
+  {{ range uniq $years }}
+  <section class="year">
+    <h2>{{ if . }}{{ . }}{{ else }}Forthcoming{{ end }}</h2>
+    <ol class="pubs">
+      {{ range where $pubs "year" . }}{{ partial "pub-item.html" (merge . (dict "anchors" true)) }}{{ end }}
+    </ol>
+  </section>
+  {{ else }}
+  <p>No publications yet. Add them to assets/publications.bib.</p>
+  {{ end }}
+</div>
+{{ end }}

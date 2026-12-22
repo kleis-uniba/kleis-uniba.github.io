@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<article class="wrap prose">
+  {{ if eq .Section "news" }}<p class="date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>{{ end }}
+  {{ .Content }}
+  {{ with .CurrentSection }}{{ if not .IsHome }}<p class="back"><a href="{{ .RelPermalink }}">All {{ lower .Title }}</a></p>{{ end }}{{ end }}
+</article>
+{{ end }}

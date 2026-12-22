@@ -1,0 +1,21 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<div class="wrap">
+  <ul class="software">
+    {{ range hugo.Data.software }}
+    <li>
+      <h2>{{ .name }}</h2>
+      {{ with .description }}<p>{{ . }}</p>{{ end }}
+      {{ $facts := slice }}{{ with .language }}{{ $facts = $facts | append . }}{{ end }}{{ with .license }}{{ $facts = $facts | append . }}{{ end }}
+      {{ with $facts }}<p class="quiet">{{ delimit . ", " }}</p>{{ end }}
+      <p class="links">
+        {{ with .code }}<a href="{{ . }}">Code</a>{{ end }}
+        {{ with .docs }}<a href="{{ . }}">Documentation</a>{{ end }}
+        {{ with .paper }}<a href="{{ . }}">Paper</a>{{ end }}
+        {{ with .website }}<a href="{{ . }}">Website</a>{{ end }}
+      </p>
+    </li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}

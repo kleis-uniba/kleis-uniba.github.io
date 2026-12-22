@@ -1,0 +1,157 @@
+{{- /*
+  Reads assets/publications.bib (added by hand) and assets/dblp.bib (written by
+  update_publications.py) and returns a list of publications, newest first.
+  Each one has: key, type, title, authors, venue, year, month, link, links.
+  A paper found in both files is shown once, as written in publications.bib.
+  You normally never need to touch this file.
+*/ -}}
+{{- $pubs := slice -}}
+{{- $byHand := 0 -}}
+{{- $handTitles := slice -}}
+{{- $src := "" -}}
+{{- range $file := slice "publications.bib" "dblp.bib" -}}
+  {{- with resources.Get $file -}}
+    {{- $src = printf "%s\n%s\n" $src (replace .Content "\r" "") -}}
+    {{- if eq $file "publications.bib" -}}
+      {{- $byHand = len (findRE `(?m)^[ \t]*@[A-Za-z]+[ \t]*[{(]` $src) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if $src -}}
+  {{- $src = replaceRE `(?m)^[ \t]*%.*$` "" $src -}}
+
+  {{- /* A brace group may contain up to four more levels of braces. */ -}}
+  {{- $g := `\{[^{}]*\}` -}}
+  {{- range seq 4 -}}{{- $g = printf `\{(?:[^{}]|%s)*\}` $g -}}{{- end -}}
+  {{- $value := printf `%s|"(?:[^"{}]|%s)*"|[^\s,{}"#]+` $g $g -}}
+  {{- $fieldRE := printf `([A-Za-z][\w-]*)\s*=\s*((?:%s)(?:\s*#\s*(?:%s))*)` $value $value -}}
+  {{- $partRE := $value -}}
+
+  {{- $macros := dict "jan" "1" "feb" "2" "mar" "3" "apr" "4" "may" "5" "jun" "6" "jul" "7" "aug" "8" "sep" "9" "oct" "10" "nov" "11" "dec" "12" -}}
+
+  {{- $src = replaceRE `(?m)^[ \t]*@([A-Za-z]+)[ \t]*[{(]` "\x1e$1\x1f" $src -}}
+  {{- range $n, $chunk := after 1 (split $src "\x1e") -}}
+    {{- $file := cond (lt $n $byHand) "publications.bib" "dblp.bib" -}}
+    {{- $bits := split $chunk "\x1f" -}}
+    {{- $kind := lower (index $bits 0) -}}
+    {{- $body := index $bits 1 -}}
+    {{- $f := dict -}}
+    {{- range findRESubmatch $fieldRE $body -}}
+      {{- $name := lower (index . 1) -}}
+      {{- $text := "" -}}
+      {{- range findRE $partRE (index . 2) -}}
+        {{- $p := . -}}
+        {{- if or (hasPrefix $p "{") (hasPrefix $p `"`) -}}
+          {{- $p = substr $p 1 (sub (len (split $p "")) 2) -}}
+        {{- else -}}
+          {{- $p = index $macros (lower $p) | default $p -}}
+        {{- end -}}
+        {{- $text = print $text $p -}}
+      {{- end -}}
+      {{- $f = merge $f (dict $name (trim (replaceRE `\s+` " " $text) " ")) -}}
+    {{- end -}}
+
+    {{- if eq $kind "string" -}}
+      {{- $macros = merge $macros $f -}}
+    {{- else if not (in (slice "comment" "preamble") $kind) -}}
+      {{- $key := trim (index (split $body ",") 0) " \n\t" -}}
+
+      {{- /* Year and month; "date" is the biblatex spelling. */ -}}
+      {{- $year := 0 -}}{{- $month := 0 -}}
+      {{- $when := $f.year | default $f.date | default "" -}}
+      {{- with findRE `\d{4}` $when 1 -}}{{- $year = int (index . 0) -}}{{- end -}}
+      {{- with findRE `[A-Za-z]{3}|\d+` ($f.month | default "") 1 -}}
+        {{- $m := index $macros (lower (index . 0)) | default (index . 0) -}}
+        {{- if findRE `^0*\d{1,2}$` $m -}}{{- $month = int (strings.TrimLeft "0" $m | default "0") -}}{{- end -}}
+      {{- else -}}
+        {{- with findRESubmatch `^\d{4}-(\d{2})` ($f.date | default "") -}}
+          {{- $month = int (strings.TrimLeft "0" (index . 0 1)) -}}
+        {{- end -}}
+      {{- end -}}
+
+      {{- $venueRaw := $f.journal | default $f.journaltitle | default $f.booktitle | default $f.school | default $f.institution | default $f.howpublished | default $f.publisher | default "" -}}
+
+      {{- /* arXiv number, from "eprint" or from text such as "arXiv:2401.01234" */ -}}
+      {{- $arxiv := "" -}}
+      {{- if and $f.eprint (in (slice "" "arxiv") (lower ($f.archiveprefix | default $f.eprinttype | default ""))) -}}
+        {{- $arxiv = replaceRE `(?i)^arxiv:` "" $f.eprint -}}
+      {{- else -}}
+        {{- with findRESubmatch `(?i)(?:arxiv:|abs/)(\d{4}\.\d{4,5})` (printf "%s %s" $venueRaw ($f.volume | default "")) -}}
+          {{- $arxiv = index . 0 1 -}}
+        {{- end -}}
+      {{- end -}}
+
+      {{- /* Which marker the entry gets */ -}}
+      {{- $type := "other" -}}
+      {{- if $f.pubtype -}}
+        {{- $type = lower $f.pubtype -}}
+        {{- if not (index hugo.Data.pubtypes $type) -}}
+          {{- warnf "%s: entry %q has an unknown pubtype %q" $file $key $type -}}
+          {{- $type = "other" -}}
+        {{- end -}}
+      {{- else if findRE `(?i)arxiv|^corr$|biorxiv|medrxiv` $venueRaw -}}{{- $type = "preprint" -}}
+      {{- else if eq $kind "article" -}}{{- $type = "journal" -}}
+      {{- else if in (slice "inproceedings" "conference") $kind -}}{{- $type = "conference" -}}
+      {{- else if in (slice "book" "inbook" "incollection" "proceedings" "collection") $kind -}}{{- $type = "book" -}}
+      {{- else if or $arxiv (in (slice "unpublished" "online") $kind) -}}{{- $type = "preprint" -}}
+      {{- end -}}
+
+      {{- /* "Surname, Name and Surname, Name" -> "Name Surname, Name Surname" */ -}}
+      {{- $authors := slice -}}
+      {{- range split (replaceRE `(?i)\s+and\s+` "\x1e" ($f.author | default $f.editor | default "")) "\x1e" -}}
+        {{- $name := partial "latex.html" . -}}
+        {{- if eq (lower $name) "others" -}}
+          {{- $authors = $authors | append "et al." -}}
+        {{- else if $name -}}
+          {{- $p := split $name "," -}}
+          {{- if eq (len $p) 2 -}}
+            {{- $name = printf "%s %s" (trim (index $p 1) " ") (trim (index $p 0) " ") -}}
+          {{- else if gt (len $p) 2 -}}
+            {{- $name = printf "%s %s %s" (trim (index $p 2) " ") (trim (index $p 0) " ") (trim (index $p 1) " ") -}}
+          {{- end -}}
+          {{- $authors = $authors | append $name -}}
+        {{- end -}}
+      {{- end -}}
+
+      {{- $venue := partial "latex.html" $venueRaw -}}
+      {{- if and (not $venue) $arxiv -}}{{- $venue = printf "arXiv:%s" $arxiv -}}{{- end -}}
+
+      {{- $links := slice -}}
+      {{- with $f.doi -}}
+        {{- $links = $links | append (dict "name" "DOI" "url" (printf "https://doi.org/%s" (replaceRE `(?i)^(https?://(dx\.)?doi\.org/|doi:\s*)` "" (replaceRE `[{}\\]` "" .)))) -}}
+      {{- end -}}
+      {{- with $arxiv -}}{{- $links = $links | append (dict "name" "arXiv" "url" (printf "https://arxiv.org/abs/%s" .)) -}}{{- end -}}
+      {{- range $name, $label := dict "url" "Link" "pdf" "PDF" "code" "Code" -}}
+        {{- with index $f $name -}}
+          {{- $u := replaceRE `[{}\\]` "" . -}}
+          {{- if not (and (eq $name "url") (findRE `doi\.org/|arxiv\.org/` $u) (gt (len $links) 0)) -}}
+            {{- $links = $links | append (dict "name" $label "url" $u) -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+
+      {{- if not $f.title -}}
+        {{- warnf "%s: entry %q was skipped, no title could be read (look for a missing brace or comma)" $file $key -}}
+      {{- else -}}
+        {{- if not $year -}}{{- warnf "%s: entry %q has no year, it is listed under Forthcoming" $file $key -}}{{- end -}}
+        {{- /* Papers with the same year and month are listed in this order */ -}}
+        {{- $rank := index (dict "journal" 1 "conference" 2 "book" 3 "workshop" 4 "preprint" 5 "other" 6) $type -}}
+        {{- $title := partial "latex.html" $f.title -}}
+        {{- $plain := replaceRE `[^\pL\pN]` "" (lower $title) -}}
+        {{- $repeated := and (ge $n $byHand) (in $handTitles $plain) -}}
+        {{- if lt $n $byHand -}}{{- $handTitles = $handTitles | append $plain -}}{{- end -}}
+        {{- if not $repeated -}}
+        {{- $pubs = $pubs | append (dict
+          "key" $key "anchor" (anchorize $key) "type" $type
+          "title" $title
+          "authors" (delimit $authors ", ") "venue" $venue
+          "year" $year "month" $month "links" $links
+          "order" (sub (add (mul (cond (eq $year 0) 9999 $year) 10000000) (mul $month 100000)) (add $n (mul $rank 10000)))
+        ) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if $pubs -}}{{- $pubs = sort $pubs "order" "desc" -}}{{- end -}}
+{{- return $pubs -}}

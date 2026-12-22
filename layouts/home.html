@@ -1,0 +1,67 @@
+{{ define "main" }}
+{{ $pubs := partialCached "bibtex.html" "all" }}
+{{ $pubPage := site.GetPage "/publications" }}
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>{{ site.Params.fullName }}</h1>
+      <p class="lead">{{ site.Params.intro }}</p>
+      <p class="affiliation">{{ site.Params.department }}, {{ site.Params.university }}</p>
+    </div>
+    {{/* The group photo: assets/group.jpg (or .jpeg, .png, .webp) */}}
+    <div class="photo">
+      {{ with resources.GetMatch "group.{jpg,jpeg,png,webp}" }}
+      {{ with (.Filter images.AutoOrient).Fit "1200x1200" }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="The members of {{ site.Title }}">{{ end }}
+      {{ else }}
+      <p class="photo-empty">[Group photo]<br>Save it as assets/group.jpg</p>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap">
+    <h2>Research areas</h2>
+    <ul class="areas">
+      {{ range hugo.Data.research }}
+      <li>
+        <h3>{{ .name }}</h3>
+        {{ with .description }}<p>{{ . }}</p>{{ end }}
+        {{ with .topics }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+
+<section class="wrap about">
+  <h2>About the lab</h2>
+  <div class="prose">{{ .Content }}</div>
+</section>
+
+{{ with first 3 (where hugo.Data.projects "status" "ne" "completed") }}
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>Projects</h2><a href="{{ "projects/" | relURL }}">All projects</a></div>
+    <ul>
+      {{ range . }}
+      <li><h3>{{ .name }}</h3><p>{{ .title }}</p><p class="quiet">{{ .funding }}</p></li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}
+
+<section class="wrap latest">
+  <div>
+    <div class="head"><h2>Recent publications</h2><a href="{{ $pubPage.RelPermalink }}">All publications</a></div>
+    <ol class="pubs">{{ range first 4 $pubs }}{{ partial "pub-item.html" . }}{{ end }}</ol>
+  </div>
+  {{ with first 3 (where site.RegularPages "Section" "news").ByDate.Reverse }}
+  <div>
+    <div class="head"><h2>News</h2><a href="{{ "news/" | relURL }}">All news</a></div>
+    {{ range . }}{{ partial "news-item.html" . }}{{ end }}
+  </div>
+  {{ end }}
+</section>
+{{ end }}

@@ -1,0 +1,27 @@
+# The Projects page. Copy a block to add a project.
+# Projects appear in the order of this file. Only "name" is required.
+# Optional lines:
+#   status: "active" or "completed", to group projects under "Current projects"
+#           and "Completed projects". Completed projects leave the home page.
+#   period: "2023–2026"
+#   logo:   "project.png", for an image saved in assets/projects/
+
+- name: "HypeKG"
+  title: "Hybrid Prediction and Explanation with Knowledge Graphs"
+  funding: "PRIN 2022, Italian Ministry of University and Research (MUR)"
+  grant: "CUP H53D23003700006"
+  role: "Principal investigator: Claudia d'Amato"
+  description: "HypeKG combines machine learning on knowledge graphs with the semantics expressed by ontologies, and provides explanations for the resulting predictions. The methods are also applied to the legal domain. The partners are the University of Calabria and Sapienza University of Rome."
+  website: "https://rbarile17.github.io/hypekg/"
+
+- name: "FAIR"
+  title: "Future Artificial Intelligence Research, Spoke 6: Symbiotic AI"
+  funding: "National Recovery and Resilience Plan (PNRR), PE13"
+  description: "Spoke 6 addresses the collaboration between people and artificial intelligence systems, including its social, economic, legal and ethical implications."
+  website: "https://fondazione-fair.it/en/spoke/spoke-6-symbiotic-ai/"
+
+- name: "PREJUST4WOMEN"
+  title: "Predictive Justice for Women"
+  funding: "Horizon Europe Seeds, NextGenerationEU, MUR (DM 737/2021)"
+  description: "The project concerns violence against women and equal treatment of women and men. It publishes legal data in open, machine-readable formats and develops artificial intelligence methods for predictive justice based on the semantics of the data. It involves jurists, computer scientists, mathematicians and physicists."
+  website: "https://www.uniba.it/it/ricerca/dipartimenti/fisica/ricerca/progetti-di-ricerca/prejust4women"

@@ -1,0 +1,10 @@
+{{- $type := index hugo.Data.pubtypes .type -}}
+<li{{ if .anchors }} id="{{ .anchor }}"{{ end }}>
+  <span class="mark {{ .type }}" aria-hidden="true"></span>
+  <div>
+    <h3>{{ with .links }}<a href="{{ (index . 0).url }}">{{ $.title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+    <p>{{ .authors }}</p>
+    <p class="venue">{{ $type.label }}{{ with .venue }}, <em>{{ . }}</em>{{ end }}
+      {{- range .links }} <a class="ext" href="{{ .url }}">{{ .name }}</a>{{ end }}</p>
+  </div>
+</li>

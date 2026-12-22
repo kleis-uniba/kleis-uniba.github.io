@@ -1,0 +1,7 @@
+# The publication types, in legend order. The colors are in assets/css/main.css.
+journal:    { label: "Journal",      order: 1 }
+conference: { label: "Conference",   order: 2 }
+preprint:   { label: "Preprint",     order: 3 }
+book:       { label: "Book", order: 4 }
+workshop:   { label: "Workshop",     order: 5 }
+other:      { label: "Other",        order: 6 }

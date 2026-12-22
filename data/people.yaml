@@ -1,0 +1,30 @@
+# The People page. Copy a block to add someone, delete it to remove them.
+# Only "name" is required. For a photo, put the image in assets/people/
+# and write its file name, for example:  photo: "anna.jpg"
+
+- group: "Faculty"
+  members:
+    - name: "Claudia d'Amato"
+      role: "Laboratory head"
+      photo: "Claudia.jpg"
+      email: "claudia.damato@uniba.it"
+      website: "https://www.uniba.it/it/docenti/damato-claudia"
+    - name: "Nicola Fanizzi"
+      role: "Associate professor"
+      photo: "Nicola.png"
+      email: "nicola.fanizzi@uniba.it"
+      website: "https://www.uniba.it/it/docenti/fanizzi-nicola/nicola-fanizzi"
+
+- group: "PhD students and researchers"
+  members:
+    - name: "Roberto Barile"
+      role: "PhD Student"
+      photo: "Roberto.jpeg"
+      email: "r.barile17@phd.uniba.it"
+      website: "https://rbarile17.github.io/robertobarile.github.io/"
+    - name: "Ivan Diliso"
+      role: "PhD Student"
+      photo: "Ivan.png"
+      email: "i.diliso1@phd.uniba.it"
+      website: "https://ivandiliso.github.io/#/#top"
+

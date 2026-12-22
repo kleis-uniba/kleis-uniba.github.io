@@ -1,0 +1,78 @@
+# The Software page. Copy a block to add a tool, a library or a dataset.
+# Only "name" is required. Optional lines: description, language, license,
+# code, docs, paper, website.
+
+- name: "JediKG"
+  description: "A tool for extracting datasets from RDF and OWL knowledge graphs together with their schema, and a collection of eleven datasets for machine learning and reasoning."
+  language: "Python"
+  license: "MIT"
+  code: "https://github.com/kleis-uniba/jedikg"
+  docs: "https://kleis-uniba.github.io/jedikg/"
+  paper: "https://doi.org/10.1007/978-3-032-42026-8_21"
+
+- name: "PyKEEN-NSX"
+  description: "An extension of the PyKEEN library with static, dynamic and schema-aware negative sampling strategies for knowledge graph embedding models."
+  language: "Python"
+  license: "MIT"
+  code: "https://github.com/kleis-uniba/pykeen-nsx"
+  docs: "https://kleis-uniba.github.io/pykeen-nsx/"
+  paper: "https://arxiv.org/abs/2608.30652"
+
+- name: "GRainsaCK"
+  description: "A library for benchmarking explanations of link predictions on knowledge graphs, from model training to the evaluation of the explanations."
+  language: "Python"
+  license: "MIT"
+  code: "https://github.com/rbarile17/grainsack"
+  paper: "https://arxiv.org/abs/2508.08815"
+
+- name: "LP-DIXIT"
+  description: "A method that evaluates explanations of link predictions on knowledge graphs using large language models."
+  language: "Python"
+  license: "MIT"
+  code: "https://github.com/rbarile17/lp-dixit"
+  paper: "https://doi.org/10.1145/3696410.3714667"
+
+- name: "Kelpie++"
+  description: "A tool that explains link predictions of embedding models by identifying the facts that support them."
+  language: "Python"
+  code: "https://github.com/rbarile17/kelpiePP"
+  paper: "https://doi.org/10.1007/978-3-031-60626-7_10"
+
+- name: "SPHM4KG"
+  description: "Code for learning interpretable probabilistic models and schema axioms from knowledge graphs."
+  language: "Python"
+  license: "MIT"
+  code: "https://github.com/kleis-uniba/sphm4kg"
+  paper: "https://doi.org/10.1007/978-3-032-08887-1_11"
+
+- name: "PREJUST4WOMEN Knowledge Graphs"
+  description: "A dataset of legal cases on violence against women, built from judgments of the European Court of Human Rights."
+  license: "CC BY"
+  website: "https://lod-cloud.net/dataset/PREJUST4WOMAN_PROJECT"
+
+- name: "Energy-based embedding models"
+  description: "Embedding models for link prediction in knowledge graphs."
+  language: "Python"
+  license: "GPL-2.0"
+  code: "https://github.com/pminervini/ebemkg"
+  paper: "https://doi.org/10.1007/s10844-016-0414-7"
+
+- name: "Terminological tree models"
+  description: "Algorithms that induce terminological decision trees and random forests for classifying individuals in Web ontologies."
+  license: "GPL-3.0"
+  code: "https://github.com/Giuseppe-Rizzo/SWMLAlgorithms"
+
+- name: "DL-Foil"
+  description: "A learner of Description Logic concepts from assertions, based on refinement operators."
+  code: "https://bitbucket.org/grizzo001/dl-foil/"
+  paper: "https://doi.org/10.1007/978-3-540-85928-4_12"
+
+- name: "DL-Focl"
+  description: "A learner of Description Logic concepts that improves on DL-Foil."
+  code: "https://bitbucket.org/grizzo001/dlfocl/"
+  paper: "https://doi.org/10.1016/j.future.2020.02.071"
+
+- name: "DL-Booster"
+  description: "An application of boosting to a weak version of DL-Foil."
+  code: "https://bitbucket.org/grizzo001/dlbooster/"
+  paper: "https://doi.org/10.1007/978-3-030-21348-0_5"
