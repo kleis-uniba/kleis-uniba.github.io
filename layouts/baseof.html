@@ -24,7 +24,7 @@
     <a class="logo" href="{{ site.Home.RelPermalink }}">{{ partial "logo.html" . }}</a>
     <nav aria-label="Main">
       {{- range site.Menus.main }}
-      <a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) (and .Page (.Page.IsAncestor $)) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      <a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) (and .Page (not .Page.IsHome) (.Page.IsAncestor $)) }} aria-current="page"{{ end }}>{{ .Name }}</a>
       {{- end }}
     </nav>
   </header>
