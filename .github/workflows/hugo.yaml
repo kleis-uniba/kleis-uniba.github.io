@@ -1,0 +1,58 @@
+# Builds the site and publishes it on GitHub Pages after every push to "main".
+# Based on https://gohugo.io/host-and-deploy/host-on-github-pages/
+name: Publish the website
+
+env:
+  HUGO_VERSION: 0.172.4   # the version used on the computer: check with "hugo version"
+  TZ: Europe/Rome
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:      # adds a "Run workflow" button on the Actions page
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the files
+        uses: actions/checkout@v7
+      - name: Read the site address
+        id: pages
+        uses: actions/configure-pages@v6
+      - name: Install Hugo
+        run: |
+          curl -sfL --output-dir "${{ runner.temp }}" -O "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          mkdir -p "${HOME}/.local/hugo"
+          tar -C "${HOME}/.local/hugo" -xf "${{ runner.temp }}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          echo "${HOME}/.local/hugo" >> "${GITHUB_PATH}"
+      - name: Build the site
+        run: hugo build --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v5

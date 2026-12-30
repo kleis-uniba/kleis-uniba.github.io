@@ -1,20 +1,18 @@
 # The research areas on the home page. Copy a block to add one.
 # "topics" is optional.
 
-- name: "Knowledge Graphs"
-  description: "Machine learning methods that predict missing facts in knowledge graphs and explain the predictions they make."
+- name: "Machine Learning and Neural-Symbolic Methods"
+  description: "Models that learn from data while using the background knowledge expressed in ontologies and logical rules."
+  topics:
+    - "Neural-symbolic approaches for knowledge graphs"
+    - "Integration of ontology axioms in embedding models"
+
+- name: "Knowledge Graphs and Ontologies"
+  description: "Prediction of missing facts in knowledge graphs, explanation of the predictions, and learning of ontologies from data."
   topics:
     - "Knowledge graph embedding models"
     - "Explanation of predictions"
-    - "Integration of large language models: retrieval-augmented generation and prompt engineering"
-
-- name: "Web Ontologies"
-  description: "Learning ontologies from data, and reasoning with them when knowledge is incomplete or uncertain."
-  topics:
     - "Ontology learning"
-    - "Evidence-based classification of instances"
-    - "Probabilistic ontologies and interpretable models"
-    - "Linked Data"
 
 - name: "Description Logics"
   description: "Representation and reasoning in the logics on which Web ontology languages are based, and induction of concept descriptions from examples."

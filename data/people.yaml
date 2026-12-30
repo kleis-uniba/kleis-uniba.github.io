@@ -28,3 +28,18 @@
       email: "i.diliso1@phd.uniba.it"
       website: "https://ivandiliso.github.io/#/#top"
 
+- group: "Alumni"
+  members:
+    - name: "Fatima Zahra Amara"
+      role: "Former research fellow"
+    - name: "Giuseppe Rizzo"
+      role: "Former research fellow"
+    - name: "Pasquale Minervini"
+      role: "Former PhD student"
+
+# Only a list of names: use "names" instead of "members".
+- group: "Visiting researchers"
+  names:
+    - "Pierre Monnin"
+    - "Valentina Tamma"
+    - "Fabian Suchanek"

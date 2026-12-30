@@ -39,7 +39,7 @@
   <div class="prose">{{ .Content }}</div>
 </section>
 
-{{ with first 3 (where hugo.Data.projects "status" "ne" "completed") }}
+{{ with first 4 hugo.Data.projects }}
 <section class="band">
   <div class="wrap">
     <div class="head"><h2>Projects</h2><a href="{{ "projects/" | relURL }}">All projects</a></div>
@@ -57,7 +57,7 @@
     <div class="head"><h2>Recent publications</h2><a href="{{ $pubPage.RelPermalink }}">All publications</a></div>
     <ol class="pubs">{{ range first 4 $pubs }}{{ partial "pub-item.html" . }}{{ end }}</ol>
   </div>
-  {{ with first 3 (where site.RegularPages "Section" "news").ByDate.Reverse }}
+  {{ with first 4 (where site.RegularPages "Section" "news").ByDate.Reverse }}
   <div>
     <div class="head"><h2>News</h2><a href="{{ "news/" | relURL }}">All news</a></div>
     {{ range . }}{{ partial "news-item.html" . }}{{ end }}

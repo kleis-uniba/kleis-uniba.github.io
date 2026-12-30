@@ -15,6 +15,10 @@ hugo server
 
 On another computer, install Hugo first (`brew install hugo` on a Mac, or see <https://gohugo.io/installation/>).
 
+### Publish
+
+See [PUBLISHING.md](PUBLISHING.md) to put the site online and to update it.
+
 ### Folder Structure
 
 | Details | Location / File |
@@ -45,11 +49,9 @@ On another computer, install Hugo first (`brew install hugo` on a Mac, or see <h
 ```yaml
 - name: "ACRONYM"
   title: "Full title of the project"
-  status: "active" / "completed" / None
   period: "2025–2028"
   funding: "Horizon Europe"
   grant: "Grant agreement number"
-  role: "Partner"
   description: "What the project is about."
   website: "https://example.org"
   logo: "acronym.png"
@@ -65,6 +67,14 @@ On another computer, install Hugo first (`brew install hugo` on a Mac, or see <h
       photo: "name.jpg"
       email: "name@example.org"
       website: "https://example.org"
+```
+
+A group that is only a list of names (no photos or details) uses `names` instead of `members`:
+
+```yaml
+- group: "Visiting researchers"
+  names:
+    - "Name Surname"
 ```
 
 

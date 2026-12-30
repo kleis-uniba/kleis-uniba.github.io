@@ -4,8 +4,10 @@
   {{ range hugo.Data.people }}
   <section class="group">
     <h2>{{ .group }}</h2>
+    {{ with .names }}<ul class="names">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+    {{ with .members }}
     <ul class="people">
-      {{ range .members }}
+      {{ range . }}
       {{ $name := .name }}
       <li>
         {{ $img := false }}
@@ -24,6 +26,7 @@
       </li>
       {{ end }}
     </ul>
+    {{ end }}
   </section>
   {{ end }}
 </div>
