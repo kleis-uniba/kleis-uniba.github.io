@@ -15,9 +15,6 @@ hugo server
 
 On another computer, install Hugo first (`brew install hugo` on a Mac, or see <https://gohugo.io/installation/>).
 
-### Publish
-
-See [PUBLISHING.md](PUBLISHING.md) to put the site online and to update it.
 
 ### Folder Structure
 
